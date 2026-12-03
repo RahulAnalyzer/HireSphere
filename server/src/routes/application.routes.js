@@ -1,0 +1,20 @@
+import { Router } from 'express';
+import * as c from '../controllers/application.controller.js';
+import { authenticate } from '../middleware/authenticate.js';
+import { authorize } from '../middleware/authorize.js';
+import { validate } from '../middleware/validate.js';
+import { uploadPdf, cloudUpload } from '../middleware/upload.js';
+import { applySchema, statusSchema, noteSchema } from '../validators/application.validators.js';
+import { idParams } from '../utils/idParams.js';
+
+const router = Router();
+idParams(router, 'id', 'jobId');
+router.use(authenticate);
+router.post('/', authorize('candidate'), uploadPdf.single('resume'), cloudUpload('resumes'), validate(applySchema), c.apply);
+router.get('/my', authorize('candidate'), c.myApplications);
+router.get('/job/:jobId', authorize('recruiter', 'admin'), c.jobApplications);
+router.get('/:id', c.getApplication);
+router.patch('/:id/status', authorize('recruiter'), validate(statusSchema), c.updateStatus);
+router.get('/:id/notes', authorize('recruiter'), c.listNotes);
+router.post('/:id/notes', authorize('recruiter'), validate(noteSchema), c.addNote);
+export default router;

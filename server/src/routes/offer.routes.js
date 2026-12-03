@@ -1,0 +1,20 @@
+import { Router } from 'express';
+import * as c from '../controllers/offer.controller.js';
+import { authenticate } from '../middleware/authenticate.js';
+import { authorize } from '../middleware/authorize.js';
+import { validate } from '../middleware/validate.js';
+import { createOfferSchema, updateOfferSchema, respondSchema } from '../validators/offer.validators.js';
+import { idParams } from '../utils/idParams.js';
+
+const router = Router();
+idParams(router, 'id', 'applicationId');
+router.use(authenticate);
+router.get('/my', authorize('candidate'), c.myOffers);
+router.get('/application/:applicationId', authorize('recruiter'), c.getForApplication);
+router.post('/', authorize('recruiter'), validate(createOfferSchema), c.createOffer);
+router.put('/:id', authorize('recruiter'), validate(updateOfferSchema), c.updateOffer);
+router.patch('/:id/issue', authorize('recruiter'), c.issueOffer);
+router.patch('/:id/withdraw', authorize('recruiter'), c.withdrawOffer);
+router.patch('/:id/respond', authorize('candidate'), validate(respondSchema), c.respond);
+router.get('/:id/pdf', authorize('candidate', 'recruiter'), c.pdf);
+export default router;
