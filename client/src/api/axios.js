@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const API_URL = import.meta.env._API_URL || 'http://localhost:5000/api';
+export const API_URL = import.meta.env.BASE_API_URL || 'http://localhost:5000/api';
 export const FILE_URL = API_URL.replace(/\/api\/?$/, ''); // uploads are served from the server root
 
 const api = axios.create({ baseURL: API_URL });
