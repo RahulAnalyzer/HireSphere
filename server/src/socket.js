@@ -8,7 +8,7 @@ let io;
 // Every connection is authenticated with the same JWT as the REST API,
 // then placed in a private room named after the user.
 export function initSocket(server) {
-  io = new Server(server, { cors: { origin: env.clientUrl, credentials: true } });
+  io = new Server(server, { cors: { origin: env.clientOrigins, credentials: true } });
 
   io.use(async (socket, next) => {
     try {
