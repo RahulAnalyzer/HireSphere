@@ -185,8 +185,8 @@ Planned extras: email notifications, Kanban pipeline, AI job-description assista
 - Socket.IO needs a host that keeps a long-running server (Render works; serverless functions do not).
 - Applying is not wrapped in a DB transaction yet.
 
-## Screenshots
-_Add after UI is built._
+## Live Server Link
+https://hire-ten-red.vercel.app/
 
 ## Contributing & license
 Branch per feature, conventional commits (`feat(jobs): add filters`), PR into `main`. License: MIT (update as needed).
